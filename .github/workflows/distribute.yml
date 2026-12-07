@@ -19,7 +19,7 @@ concurrency:
 jobs:
   validate:
     name: Validate immutable release tag
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -144,7 +144,7 @@ jobs:
     name: Prepare checksum manifest for review
     if: github.event_name == 'workflow_dispatch'
     needs: [validate, build, assurance]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -185,7 +185,7 @@ jobs:
     name: Attest and finalize immutable Release
     if: github.event_name == 'push'
     needs: [validate, build, assurance]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       attestations: write # actions/attest stores the provenance and SBOM attestations.
