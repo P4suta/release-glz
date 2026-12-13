@@ -1,5 +1,5 @@
 # The offline host of the Quint model, which `cargo xtask quint` runs with no network.
-FROM docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7 AS java
+FROM docker.io/library/eclipse-temurin:26-jre@sha256:0dbf52b3861a84e2a19c503245504e5a71a5f071ccb9c48997efd4a3454a52b7 AS java
 
 FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 COPY --from=java /opt/java/openjdk /opt/java/openjdk
